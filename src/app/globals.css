@@ -3,11 +3,33 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --border: #e5e7eb;
+  --input: #ffffff;
+  --ring: #3b82f6;
+  --ring-offset: #ffffff;
+  --destructive: #ef4444;
+  --muted: #6b7280;
+  --accent: #f1f5f9;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset: var(--ring-offset);
+  --color-destructive: var(--destructive);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -16,11 +38,116 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --border: #374151;
+    --input: #1f2937;
+    --ring: #3b82f6;
+    --ring-offset: #111827;
+    --destructive: #dc2626;
+    --muted: #9ca3af;
+    --accent: #1e293b;
+    --popover: #111827;
+    --popover-foreground: #f3f4f6;
+    --card: #111827;
+    --card-foreground: #f3f4f6;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Invoice-specific styles */
+.invoice-form {
+  @apply bg-white dark:bg-gray-800 rounded-lg shadow-sm;
+}
+
+.invoice-preview {
+  @apply bg-white dark:bg-gray-800 rounded-lg shadow-sm;
+}
+
+.invoice-header {
+  @apply flex justify-between items-center pb-6 border-b border-gray-200 dark:border-gray-700;
+}
+
+.invoice-summary {
+  @apply space-y-2;
+}
+
+.invoice-total {
+  @apply border-t border-gray-200 dark:border-gray-600 pt-4;
+}
+
+.invoice-table {
+  @apply w-full border-collapse border border-gray-200 dark:border-gray-600;
+}
+
+.invoice-table th {
+  @apply bg-gray-50 dark:bg-gray-700 px-4 py-2 text-left text-sm font-medium text-gray-900 dark:text-gray-100;
+}
+
+.invoice-table td {
+  @apply px-4 py-2 text-sm border-t border-gray-200 dark:border-gray-600;
+}
+
+/* Form validation styles */
+.form-error {
+  @apply border-red-500 focus:ring-red-500;
+}
+
+.form-success {
+  @apply border-green-500 focus:ring-green-500;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply bg-blue-600 hover:bg-blue-700 text-white;
+}
+
+.btn-secondary {
+  @apply bg-gray-200 hover:bg-gray-300 text-gray-900;
+}
+
+.btn-outline {
+  @apply border border-gray-300 hover:bg-gray-50 text-gray-700;
+}
+
+/* Status colors */
+.status-draft {
+  @apply bg-gray-100 text-gray-800;
+}
+
+.status-sent {
+  @apply bg-blue-100 text-blue-800;
+}
+
+.status-paid {
+  @apply bg-green-100 text-green-800;
+}
+
+.status-overdue {
+  @apply bg-red-100 text-red-800;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .mobile-stack {
+    @apply flex flex-col space-y-4;
+  }
+  
+  .mobile-grid {
+    @apply grid grid-cols-1 gap-4;
+  }
+}
+
+/* PDF-specific styles */
+@media print {
+  .no-print {
+    @apply hidden;
+  }
+  
+  .print-break {
+    /* @apply page-break-after (CSS directive) */
+  }
 }
